@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <div class="theme-toggle">
+            <button class="toggle-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+        </div>
+        
+        <input type="text" class="display" id="display" readonly placeholder="0">
+        
+        <div class="buttons">
+            <button class="btn scientific" onclick="scientific('sin')">sin</button>
+            <button class="btn scientific" onclick="scientific('cos')">cos</button>
+            <button class="btn scientific" onclick="scientific('tan')">tan</button>
+            <button class="btn scientific" onclick="scientific('sqrt')">√</button>
+            
+            <button class="btn scientific" onclick="scientific('log')">log</button>
+            <button class="btn scientific" onclick="scientific('pow')">x²</button>
+            <button class="btn scientific" onclick="scientific('pi')">π</button>
+            <button class="btn scientific" onclick="scientific('e')">e</button>
+            
+            <button class="btn clear" onclick="clearDisplay()">C</button>
+            <button class="btn operator" onclick="deleteLast()">⌫</button>
+            <button class="btn operator" onclick="appendOperator('%')">%</button>
+            <button class="btn operator" onclick="appendOperator('/')">÷</button>
+            
+            <button class="btn" onclick="appendNumber('7')">7</button>
+            <button class="btn" onclick="appendNumber('8')">8</button>
+            <button class="btn" onclick="appendNumber('9')">9</button>
+            <button class="btn operator" onclick="appendOperator('*')">×</button>
+            
+            <button class="btn" onclick="appendNumber('4')">4</button>
+            <button class="btn" onclick="appendNumber('5')">5</button>
+            <button class="btn" onclick="appendNumber('6')">6</button>
+            <button class="btn operator" onclick="appendOperator('-')">−</button>
+            
+            <button class="btn" onclick="appendNumber('1')">1</button>
+            <button class="btn" onclick="appendNumber('2')">2</button>
+            <button class="btn" onclick="appendNumber('3')">3</button>
+            <button class="btn operator" onclick="appendOperator('+')">+</button>
+            
+            <button class="btn zero" onclick="appendNumber('0')">0</button>
+            <button class="btn" onclick="appendNumber('.')">.</button>
+            <button class="btn equals" onclick="calculate()">=</button>
+        </div>
+    </div>
+    
+    <div class="history-panel">
+        <h3>History</h3>
+        <div class="history-list" id="historyList"></div>
+        <button class="clear-history" onclick="clearHistory()">Clear History</button>
+    </div>
+    
+    <audio id="clickSound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="equalsSound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2570/2570-preview.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="clearSound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>
